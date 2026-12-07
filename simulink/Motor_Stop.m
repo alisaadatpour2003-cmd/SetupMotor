@@ -35,18 +35,18 @@ try
     % SYNC Trigger Frame MUST have DLC = 0
     msg_sync = canMessage(128, false, 0);
 
-    % Step 4a: Disable Operation (CW = 7, Mode = 8)
+    % Step 4a: Disable Operation (CW = 7, Mode = maxonModeVal)
     % Disables inverter bridge, drops motor holding torque immediately
     msg_maxon_disable = canMessage(543, false, 8);
-    msg_maxon_disable.Data = uint8([7, 0, 0, 0, 0, 0, 8, 0]);
+    msg_maxon_disable.Data = uint8([7, 0, 0, 0, 0, 0, maxonModeVal, 0]);
     transmit(ch_stop, msg_maxon_disable);
     transmit(ch_stop, msg_sync); % Triggers execution of CW = 7
     pause(0.02);
 
-    % Step 4b: Shutdown (CW = 6, Mode = 8)
+    % Step 4b: Shutdown (CW = 6, Mode = maxonModeVal)
     % Transitions drive into 'Ready to Switch On' state
     msg_maxon_stop = canMessage(543, false, 8);
-    msg_maxon_stop.Data = uint8([6, 0, 0, 0, 0, 0, 8, 0]);
+    msg_maxon_stop.Data = uint8([6, 0, 0, 0, 0, 0, maxonModeVal, 0]);
     transmit(ch_stop, msg_maxon_stop);
     transmit(ch_stop, msg_sync); % Triggers execution of CW = 6
     pause(0.02);

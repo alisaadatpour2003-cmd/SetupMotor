@@ -17,7 +17,7 @@
 #include <csignal>
 
 extern "C" {
-#include "my_cpp_py_pkg/Definitions.h"
+#include <Definitions.h>
 }
 
 // --- Type definition ---

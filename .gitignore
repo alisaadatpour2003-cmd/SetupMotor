@@ -27,7 +27,9 @@ Epos_Library/
 *.sqlite*
 *.mat
 *.csv
-!simulink/DegreeTorque_Knee.csv
+!simulink/testsetupData2_1ms.csv
+*.trc
+!simulink/examples/synthetic_timing.trc
 !simulink/calibration/synthetic_torquemeter.csv
 *.xlsx
 *.rar

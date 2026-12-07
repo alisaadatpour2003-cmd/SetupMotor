@@ -9,7 +9,7 @@ Real-time hardware-in-the-loop test bench for reproducing knee-joint motion and 
 | SMC RMD | Applies a separate assistive torque command. |
 | Torque meter | Measures coupled torque for feedback and calibration. |
 
-The gait input contains time, angle, and torque. MATLAB removes invalid and duplicate timestamps before constructing synchronized time series. The Simulink model uses a 1 ms fixed step, includes two PID blocks and tracks communication jitter. This step is the model setting and describes its simulated timing.
+The gait input contains time, angle, angular velocity, torque and angular acceleration. MATLAB removes invalid and duplicate timestamps before constructing synchronized time series. The Simulink model uses a 1 ms fixed step, includes two PID blocks and tracks communication jitter. This step is the model setting and describes its simulated timing.
 
 ~~~mermaid
 flowchart LR
@@ -27,13 +27,14 @@ flowchart LR
 ## Explore from a workstation
 
 - Open [the R2025b model](simulink/FUMCAN_Impedance_control_05_05_21.slx) in Simulink to inspect its subsystems. Its hardware integration uses Stateflow, Vehicle Network Toolbox, Simulink Desktop Real-Time and a supported PEAK PCAN configuration.
-- From the `simulink` folder, run `DataLoad_human_knee` in MATLAB to load the illustrative input. [The bundled CSV](simulink/DegreeTorque_Knee.csv) contains a synthetic one-second signal.
+- From the `simulink` folder, run `DataLoad_human_knee` in MATLAB to load the illustrative input. [The bundled CSV](simulink/testsetupData2_1ms.csv) contains a synthetic one-second signal at 1 ms spacing.
 - From the repository root, run `addpath('simulink/calibration'); fit_torquemeter()` for an offline example of estimating the torque-sensor scale and offset. The laboratory method sampled stepped torque at 100 Hz and fit a line in MATLAB. The public calibration CSV is synthetic.
+- From the repository root, run `addpath('simulink'); generate_can_frequency_report('simulink/examples/synthetic_timing.trc')` to calculate frame rate, inter-packet intervals, jitter and CANopen SYNC latency from a synthetic trace.
 - [The ROS 2 bench prototypes](ros2-bench/README.md) capture a separate Linux/SocketCAN approach to motor drivers and data collection.
 
 ## Hardware snapshot
 
-The September scripts select FUM torque mode and Maxon cyclic synchronous position mode. Simulink calls the startup and shutdown scripts automatically when the model runs. The archived scripts require bench-specific verification before execution. The September startup uses the second PCAN channel for FUM, while its shutdown opens the first channel only. The Maxon homing comment names method 35 and the September command holds 37. The later laboratory write-up describes configurable motor modes beyond those in this supplied snapshot.
+The October model exposes selectable Maxon CSP, CSV and CST modes and FUM open-loop, torque, speed and position modes. The FUM startup sends PID gains for speed and position. Simulink calls the startup and shutdown scripts automatically when the model runs. Review these scripts against the bench before execution. Startup uses the second PCAN channel for FUM, while shutdown opens the first channel only. The Maxon homing comment names method 35 and the October command holds 37.
 
 | Evidence date | Version |
 | --- | --- |

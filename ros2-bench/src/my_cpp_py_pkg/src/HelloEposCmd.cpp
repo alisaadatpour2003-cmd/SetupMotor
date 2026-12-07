@@ -18,7 +18,7 @@
 
 
 extern "C" {
-#include "my_cpp_py_pkg/Definitions.h"
+#include <Definitions.h>
 }
 
 // --- Add missing type definition ---
