@@ -1,0 +1,4 @@
+float64 smctorque
+float64 tmotortorque
+float64 maxonposition
+float64 fumtorque
