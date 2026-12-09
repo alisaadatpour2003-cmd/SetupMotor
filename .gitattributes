@@ -1,0 +1,4 @@
+* text=auto
+*.m text eol=lf
+*.py text eol=lf
+*.slx binary
