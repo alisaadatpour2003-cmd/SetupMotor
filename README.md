@@ -63,3 +63,13 @@ Dates refer to model metadata, source archives or the final handoff. The final v
 Test Setup was developed at the Center of Advanced Rehabilitation Engineering and Robotics at Ferdowsi University of Mashhad (CARE FUM). The portfolio presents work from the test bench and preserves the collaborative context of its motor drivers, calibration, and reports. The source models retain their control structure. Workstation-specific model paths and personal metadata were cleared for this import.
 
 [Original December 2025 Simulink development branch](https://github.com/alisaadatpour2003-cmd/SetupMotor/tree/feature/simulink-development). The branch retains its original commits.
+
+## Bench media
+
+### Test Setup
+
+![Knee-joint test rig and drive control cabinet](media/test-rig-and-control-cabinet.png)
+
+### Related EPP servo commissioning
+
+[Watch or download the 35-second EPP commissioning clip](media/h7-servo-commissioning.mp4). It shows the servo moving as the STM32H7 sends point-by-point position setpoints. The clip documents the EPP bench experiment.
