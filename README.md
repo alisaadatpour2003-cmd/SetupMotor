@@ -12,7 +12,7 @@ Real-time hardware-in-the-loop test bench for reproducing knee-joint motion and 
 ## Two implementations of the knee-motion algorithm
 
 - **[Simulink and Stateflow](simulink)** coordinate the three drives, startup sequencing and torque feedback.
-- **[ROS 2 on Linux](https://github.com/alisaadatpour2003-cmd/SetupMotor/tree/ros2/knee-trajectory-100hz/ros2-bench)** replays the same knee-motion algorithm on the bench. Each gait sample pairs a Maxon position target with SMC assistance and FUM load torque. [Compare the ROS 2 timing configurations](ros2-bench/README.md#timing-across-versions).
+- **[ROS 2 on Linux](https://github.com/alisaadatpour2003-cmd/ros2-knee-test-bench)** replays the same knee-motion algorithm on the bench. Each gait sample pairs a Maxon position target with SMC assistance and FUM load torque. [Compare the ROS 2 timing configurations](ros2-bench/README.md#timing-across-versions).
 
 The gait input contains time, angle, angular velocity, torque and angular acceleration. MATLAB removes invalid and duplicate timestamps before constructing synchronized time series. The Simulink model uses a 1 ms fixed step, includes two PID blocks and tracks communication jitter. This step is the model setting and describes its simulated timing.
 
