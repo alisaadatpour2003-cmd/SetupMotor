@@ -17,8 +17,8 @@ class MinimalPublisher(Node):
         self.trajectory = self.load_csv_trajectory(csv_file)
         self.index = 0
 
-        # Time step (1 ms = 0.001 seconds)
-        timer_period = 0.001
+        # Publish one trajectory sample every 10 ms (100 Hz).
+        timer_period = 0.01
         self.timer = self.create_timer(timer_period, self.timer_callback)
 #//////////////////////////////////////////////////////////////////////////////////////////////////////////////////
     def load_csv_trajectory(self, filename):

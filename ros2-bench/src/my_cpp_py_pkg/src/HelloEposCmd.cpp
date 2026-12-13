@@ -54,7 +54,7 @@ const std::string PROTOCOL_STACK_NAME = "CANopen";
 const std::string INTERFACE_NAME = "CAN_mcp251x 0";
 const std::string PORT_NAME = "CAN0";
 const int BAUDRATE = 1000000;
-const int CYCLE_PERIOD_MS = 4; // Cycle time in milliseconds (1ms = 1000 Hz)
+const int CYCLE_PERIOD_MS = 10; // EPOS4 interpolation period in milliseconds
 const int ENCODER_RESOLUTION_QC = 16384;
 // -----------------------------
 
