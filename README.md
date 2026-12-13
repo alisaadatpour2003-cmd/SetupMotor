@@ -9,6 +9,11 @@ Real-time hardware-in-the-loop test bench for reproducing knee-joint motion and 
 | SMC RMD | Applies a separate assistive torque command. |
 | Torque meter | Measures coupled torque for feedback and calibration. |
 
+## Two implementations of the knee-motion algorithm
+
+- **[Simulink and Stateflow](simulink)** coordinate the three drives, startup sequencing and torque feedback.
+- **[ROS 2 on Linux](https://github.com/alisaadatpour2003-cmd/SetupMotor/tree/ros2/knee-trajectory-100hz/ros2-bench)** replays the same knee-motion algorithm on the bench. Each gait sample pairs a Maxon position target with SMC assistance and FUM load torque. [Compare the ROS 2 timing configurations](ros2-bench/README.md#timing-across-versions).
+
 The gait input contains time, angle, angular velocity, torque and angular acceleration. MATLAB removes invalid and duplicate timestamps before constructing synchronized time series. The Simulink model uses a 1 ms fixed step, includes two PID blocks and tracks communication jitter. This step is the model setting and describes its simulated timing.
 
 ~~~mermaid
@@ -30,7 +35,6 @@ flowchart LR
 - From the `simulink` folder, run `DataLoad_human_knee` in MATLAB to load the illustrative input. [The bundled CSV](simulink/testsetupData2_1ms.csv) contains a synthetic one-second signal at 1 ms spacing.
 - From the repository root, run `addpath('simulink/calibration'); fit_torquemeter()` for an offline example of estimating the torque-sensor scale and offset. The laboratory method sampled stepped torque at 100 Hz and fit a line in MATLAB. The bundled calibration CSV is synthetic.
 - From the repository root, run `addpath('simulink'); generate_can_frequency_report('simulink/examples/synthetic_timing.trc', '0080', false)` to calculate frame rate, inter-packet intervals, jitter and CANopen SYNC latency from a synthetic trace.
-- [The ROS 2 bench prototypes](ros2-bench/README.md) capture a separate Linux/SocketCAN approach to motor drivers and data collection.
 
 ## Development milestones
 
