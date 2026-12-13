@@ -1,6 +1,26 @@
-# SetupMotor — Knee Joint Test Setup
+# SetupMotor · Knee motion under load
 
-Real-time hardware-in-the-loop test bench for reproducing knee-joint motion and load in rehabilitation robotics. The bench coordinates three motors with different CAN interfaces and uses a torque sensor to measure the coupled system.
+[![Offline checks](https://github.com/alisaadatpour2003-cmd/SetupMotor/actions/workflows/offline.yml/badge.svg)](https://github.com/alisaadatpour2003-cmd/SetupMotor/actions/workflows/offline.yml) · [Architecture](docs/architecture.md) · [Roadmap](ROADMAP.md) · [Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md)
+
+SetupMotor reproduces knee motion on a three-drive hardware-in-the-loop bench at FUM CARE, Ferdowsi University of Mashhad. Researchers can study how assistive torque changes the load on a moving joint and compare implementations in Simulink and ROS 2.
+
+## Try it without hardware
+
+With Git and Python 3.12 installed, run the following in a terminal. No third-party Python packages are needed.
+
+~~~sh
+git clone https://github.com/alisaadatpour2003-cmd/SetupMotor.git
+cd SetupMotor
+python offline/analyze.py
+python -m unittest discover -s tests -v
+~~~
+
+Expect 1,001 gait samples, a torque calibration fit and 25 CANopen SYNC frames. [Compare your results](docs/architecture.md#reproducing-the-offline-checks). The examples use synthetic data.
+
+> **Hardware warning**
+> Running the model or driver nodes can enable motors. Shutdown routing and final trajectory commands are under review. Use the offline commands above for evaluation. See the [open hardware issues](ROADMAP.md).
+
+## Bench components
 
 | Component | Role |
 | --- | --- |
@@ -29,7 +49,7 @@ flowchart LR
     Torque --> Control
 ~~~
 
-## Explore from a workstation
+## MATLAB and Simulink tools
 
 - Open [the R2025b model](simulink/FUMCAN_Impedance_control_05_05_21.slx) in Simulink to inspect its subsystems. Its hardware integration uses Stateflow, Vehicle Network Toolbox, Simulink Desktop Real-Time and a supported PEAK PCAN configuration.
 - From the `simulink` folder, run `DataLoad_human_knee` in MATLAB to load the illustrative input. [The bundled CSV](simulink/testsetupData2_1ms.csv) contains a synthetic one-second signal at 1 ms spacing.
@@ -64,7 +84,7 @@ Dates refer to model metadata, source archives or the final handoff. The final v
 
 ## Project context
 
-Test Setup was developed at the Center of Advanced Rehabilitation Engineering and Robotics at Ferdowsi University of Mashhad (CARE FUM). The portfolio presents work from the test bench and preserves the collaborative context of its motor drivers, calibration, and reports. The source models retain their control structure. Workstation-specific model paths and personal metadata were cleared for this import.
+Ali Saadatpour maintains this repository. Development began in the lab before the public import. The milestone table distinguishes bench work from Git publication dates.
 
 [Original December 2025 Simulink development branch](https://github.com/alisaadatpour2003-cmd/SetupMotor/tree/feature/simulink-development). The branch retains its original commits.
 
@@ -77,3 +97,7 @@ Test Setup was developed at the Center of Advanced Rehabilitation Engineering an
 ### Related EPP servo commissioning
 
 [Watch or download the 35-second EPP commissioning clip](media/h7-servo-commissioning.mp4). It shows the servo moving as the STM32H7 sends point-by-point position setpoints. The clip documents the EPP bench experiment.
+
+## License scope
+
+The [MIT license](LICENSE) covers Ali Saadatpour’s original code, models and documentation in this repository. Photos, videos, third-party components and work owned by others are excluded. Existing third-party terms remain in effect. MATLAB, hardware SDKs and vendor libraries require separate access.
